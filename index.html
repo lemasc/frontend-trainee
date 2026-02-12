@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact us</title>
+    <!-- Uncomment the line below to use Tailwind CSS -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <style>
+    /** 
+    Task 1: Write CSS to decorate this website based on wireframe.
+    You can write it inline with HTML, in this style tag, or another CSS file.
+    You can use Tailwind CSS or any other frameworks
+    */
+  </style>
+  <body>
+    <h1>ติดต่อเรา</h1>
+    <p>
+      <b>บริษัท เงินทองไหลมาไม่ จำกัด</b><br />
+      765/15 ถนนหนองบัว ตำบลเวียง อำเภอเมืองเชียงราย จังหวัดเชียงราย 57000<br />
+      โทรศัพท์: 0812345678<br />
+      อีเมล: example@example.com
+    </p>
+    <form>
+      <div>
+        <label>ชื่อผู้ติดต่อ</label>
+        <input name="name" type="text" />
+      </div>
+      <div>
+        <label>อีเมล</label>
+        <input name="email" type="email" />
+      </div>
+      <div>
+        <label>ส่งข้อความ</label>
+        <textarea name="message"></textarea>
+      </div>
+      <button type="submit">ส่ง</button>
+    </form>
+    <script type="module">
+      // Get form element
+      const form = document.querySelector("form");
+      form.addEventListener("submit", (e) => {
+        console.log("Form submitted.");
+        e.preventDefault();
+        // Get user form data
+        const formData = new FormData(form);
+        // Convert formData to JSON
+        const json = Object.fromEntries(Array.from(formData.entries()));
+        submitToApi(json);
+      });
+
+      /**
+       * Task 2: Send JSON data to an API, check the status,
+       * and show submit status with alert.
+       */
+      function submitToApi(json) {
+        // WRITE YOUR CODE HERE
+        console.log("Form JSON", json);
+      }
+
+      console.log("JS is loaded.");
+    </script>
+  </body>
+</html>
